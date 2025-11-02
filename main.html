@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N:th Sense</title>
+    <style>
+        /* 폰트 불러오기 */
+        @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #1a1a1a;
+            margin: 0;
+            color: #f0f0f0;
+        }
+
+        /* 헤더 스타일 */
+        header {
+            padding: 3rem;
+            text-align: center;
+            border-bottom: 1px solid #444;
+            position: relative; /* About Us 링크 위치의 기준점 */
+        }
+
+        h1.magazine-title {
+            font-family: 'EB Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            margin: 0;
+        }
+        
+        /* [수정] About Us 링크 스타일 추가 */
+        a.about-us-link {
+            position: absolute;
+            bottom: 3rem;
+            right: 4rem;
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            text-decoration: none;
+            color: #ccc;
+        }
+        a.about-us-link:hover {
+            color: #fff;
+        }
+
+
+        /* 프로젝트 그리드 스타일 */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background-color: #282828;
+            border-radius: 8px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .project-thumbnail {
+            width: 100%;
+            height: 300px;
+            background-color: #555;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .project-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: #aaa;
+            font-weight: bold;
+        }
+
+        .project-info h2 {
+            font-family: 'EB Garamond', serif;
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .project-info p {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #ccc;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="magazine-title">N:th Sense</h1>
+        <a href="about.html" target="_blank" class="about-us-link">About Us</a>
+    </header>
+
+    <main class="project-grid">
+        
+        <a href="perfume-project/index.html" class="project-card">
+            <div class="project-thumbnail">
+                <img src="images/perfume-thumbnail.jpg" alt="Perfume Visualization Project">
+            </div>
+            <div class="project-info">
+                <div class="project-header">
+                    <span>#1</span>
+                    <span>OCT 2025</span>
+                </div>
+                <h2>Visualizing Scent</h2>
+                <p>What if you could see a perfume before you smell it? An interactive exploration of visualizing scent with AI.</p>
+            </div>
+        </a>
+
+        <a href="#" class="project-card">
+            <div class="project-thumbnail" style="background-color: #004080;">
+            </div>
+            <div class="project-info">
+                <div class="project-header">
+                    <span>#2</span>
+                    <span>NOV 2025</span>
+                </div>
+                <h2>Dreamscape Render</h2>
+                <p>A journey into the impossible landscapes of dreams, rendered by AI based on written descriptions of subconscious worlds.</p>
+            </div>
+        </a>
+        
+    </main>
+
+</body>
+</html>

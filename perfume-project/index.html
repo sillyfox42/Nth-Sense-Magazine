@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizing Scent - N:th Sense</title>
+    
+    <style>
+        /* 폰트 불러오기 */
+        @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+        
+        body {
+            font-family: 'EB Garamond', serif;
+            background-color: #e9e9e9;
+            margin: 0;
+            color: #333;
+            transition: background-color 0.7s ease-in-out;
+        }
+
+        body.floral-bg { background-color: #fdeef5; }
+        body.citrus-bg { background-color: #fef8e1; }
+        body.woody-bg { background-color: #f4f1e9; }
+
+        header { padding: 3rem 0; text-align: center; }
+        h1.magazine-title { font-size: 2.5rem; font-weight: 400; letter-spacing: 0.1em; margin: 0; }
+        
+        /* --- 스크롤 애니메이션 CSS --- */
+        .hidden-on-load {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .typing-effect::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        /* --- */
+
+        .intro-section { max-width: 1200px; margin: 0 auto 4rem auto; padding: 0 2rem; display: flex; align-items: center; gap: 3rem; }
+        .intro-image { flex: 0 0 45%; }
+        .intro-image img { width: 100%; height: auto; border-radius: 8px; }
+        .intro-text { flex: 1; }
+        .intro-text h2 { font-size: 2.2rem; font-weight: 700; margin-top: 0; }
+        .intro-text p { font-family: 'Roboto', sans-serif; font-size: 1.1rem; line-height: 1.8; color: #555; }
+        
+        .perfume-selection {
+            border-top: 1px solid #ddd;
+            padding: 4rem 2rem;
+        }
+        .selection-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            color: #888;
+            margin-bottom: 3rem;
+            letter-spacing: 0.1em;
+        }
+        
+        .perfume-grid { display: flex; justify-content: space-around; align-items: center; gap: 2rem; box-sizing: border-box; }
+        .perfume-card { flex: 1; text-align: center; cursor: pointer; transition: transform 0.3s ease-in-out, opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .perfume-card:hover { transform: scale(1.05); }
+        .perfume-card.visible:hover { transform: translateY(0) scale(1.05); }
+        .perfume-card img { max-width: 80%; height: auto; }
+        .perfume-card h2 { font-weight: 400; font-size: 1.2rem; margin-top: 1rem; }
+        
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); display: flex; justify-content: center; align-items: center; opacity: 1; transition: opacity 0.3s ease; z-index: 1000; }
+        .modal-overlay.hidden { opacity: 0; pointer-events: none; }
+        .modal-content { position: relative; padding: 20px; }
+        #modal-image { max-width: 80vw; max-height: 80vh; display: block; }
+        .close-button { position: absolute; top: -10px; right: 0; font-size: 3rem; color: white; cursor: pointer; }
+        
+        @media (max-width: 768px) { .intro-section, .perfume-grid { flex-direction: column; text-align: center; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="magazine-title">N:th Sense</h1>
+    </header>
+
+    <section class="intro-section">
+        <div class="intro-image hidden-on-load">
+            <img src="../images/perfume-thumbnail.jpg" alt="Perfume Visualization Project Thumbnail">
+        </div>
+        <div class="intro-text">
+            <h2 class="hidden-on-load typing-effect">#1: Visualizing Scent</h2>
+            <p class="hidden-on-load">
+                향기는 기억과 감정을 불러일으키는 가장 강력한 감각이지만, 눈으로는 볼 수 없습니다.
+                만약 우리가 향기를 눈으로 볼 수 있다면 어떤 모습일까요? N:th Sense의 첫 번째 프로젝트에서는
+                AI의 상상력을 빌려 가장 본질적인 세 가지 향기, '플로럴', '시트러스', '우디'를 시각적으로 탐험합니다.
+                보이지 않는 향의 세계로 당신을 초대합니다.
+            </p>
+        </div>
+    </section>
+
+    <section class="perfume-selection">
+        <h2 class="selection-title hidden-on-load">CHOOSE YOUR SCENT</h2>
+        <div class="perfume-grid">
+            <div class="perfume-card hidden-on-load" data-ai-image="images/ai-floral.jpg" data-bg="floral-bg">
+                <img src="images/perfume-floral.png" alt="Floral Perfume Bottle">
+                <h2>Floral Scent</h2>
+            </div>
+            <div class="perfume-card hidden-on-load" data-ai-image="images/ai-citrus.jpg" data-bg="citrus-bg">
+                <img src="images/perfume-citrus.png" alt="Citrus Perfume">
+                <h2>Citrus Scent</h2>
+            </div>
+            <div class="perfume-card hidden-on-load" data-ai-image="images/ai-woody.jpg" data-bg="woody-bg">
+                <img src="images/perfume-woody.png" alt="Woody Perfume">
+                <h2>Woody Scent</h2>
+            </div>
+        </div>
+    </section>
+
+    <div id="image-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <img id="modal-image" src="" alt="AI Scent Visualization">
+        </div>
+    </div>
+
+    <script>
+        const body = document.body;
+        const perfumeCards = document.querySelectorAll('.perfume-card');
+        const imageModal = document.getElementById('image-modal');
+        const imageModalCloseBtn = imageModal.querySelector('.close-button');
+
+        perfumeCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const bgClass = card.dataset.bg;
+                if (bgClass) body.className = bgClass;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                body.className = '';
+            });
+
+            card.addEventListener('click', () => {
+                const aiImagePath = card.dataset.aiImage;
+                imageModal.querySelector('#modal-image').src = aiImagePath;
+                imageModal.classList.remove('hidden');
+            });
+        });
+
+        function closeImageModal() {
+            imageModal.classList.add('hidden');
+        }
+        imageModalCloseBtn.addEventListener('click', closeImageModal);
+        imageModal.addEventListener('click', (event) => {
+            if (event.target === imageModal) {
+                closeImageModal();
+            }
+        });
+
+        /* --- 스크롤 인터랙션 JavaScript --- */
+        function typewriter(element) {
+            const text = element.innerHTML;
+            element.innerHTML = '';
+            let i = 0;
+            const typing = setInterval(() => {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typing);
+                    element.classList.remove('typing-effect');
+                }
+            }, 75);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.classList.contains('typing-effect')) {
+                        typewriter(entry.target);
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const hiddenElements = document.querySelectorAll('.hidden-on-load');
+        hiddenElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
